@@ -127,8 +127,9 @@ function render(){
   if(page===0){
     h=`<h1>Unser Gespräch am 27.12.</h1>
       <p>Hey 👋</p>
-      <p>Damit ich am 27.12. nicht einfach drauflos erzähle, sondern über das spreche, was <b>dich</b> interessiert, kommen hier ein paar Fragen zu verschiedenen Themen.</p>
-      <p>Pro Thema kreuzt du an, was dir für den 27.12. <b>am wichtigsten</b> ist – 1 bis 2 Fragen. Alles andere schauen wir uns gern später an.</p>
+      <p>Am 27.12. sprechen wir über alle diese Themen kurz. Mit diesem Fragebogen finden wir heraus, <b>wo wir tiefer reingehen</b> sollen:</p>
+      <div style="margin:4px 0 18px">${BLOCKS.map((b,i)=>`<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="flex:0 0 22px;height:22px;border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">${i+1}</span><span><b>${esc(b.t)}</b><br><span style="color:var(--muted);font-size:15px">${esc(b.d)}</span></span></div>`).join("")}</div>
+      <p>Pro Thema kreuzt du <b>1 bis 2 Fragen</b> an – dort gehen wir tiefer rein. Alles andere sprechen wir trotzdem kurz an oder schauen es uns später gemeinsam an.</p>
       <p class="hint">Dauert etwa 10 Minuten.</p>`;
     nextB.textContent="Los geht's";
   } else if(page===1){
@@ -137,8 +138,8 @@ function render(){
     nextB.textContent="Weiter";
   } else if(page>=2 && page<=8){
     const bi=page-2, b=BLOCKS[bi], n=S.pick[bi].length;
-    h=`<h2 style="margin-bottom:18px">${esc(b.t)}</h2>
-      <p style="font-weight:600;margin:0 0 4px">Was ist dir für den 27.12. am wichtigsten?</p>
+    h=`<div class="hint" style="margin-bottom:4px">Thema ${bi+1} von ${BLOCKS.length}</div><h2 style="margin-bottom:18px">${esc(b.t)}</h2>
+      <p style="font-weight:600;margin:0 0 4px">Wo sollen wir hier tiefer reingehen?</p>
       <div class="count ${n>=2?"full":""}">1–2 auswählen · ${n}/2 gewählt</div>
       ${optList(b.q,S.pick[bi],2,"b"+bi)}
       <label class="lbl" for="own">Eigene Frage zu diesem Thema <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
